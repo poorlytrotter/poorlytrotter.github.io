@@ -233,28 +233,31 @@
     return null;
   }
 
-  function getRoomImage(state) {
-    if (state.dead) return HANGOVER.CONFIG.ripImage;
-    if (state.won) return HANGOVER.CONFIG.winImage;
-    if (state.location === 'kitchen' && state.flags && state.flags.tonyInKitchen) {
+  function getRoomImage(state, locOverride) {
+    if (!locOverride) {
+      if (state.dead) return HANGOVER.CONFIG.ripImage;
+      if (state.won) return HANGOVER.CONFIG.winImage;
+    }
+    var loc = locOverride || state.location;
+    if (loc === 'kitchen' && state.flags && state.flags.tonyInKitchen) {
       return 'assets/img/kitchen_tony.png';
     }
-    if (state.location === 'kitchen' && state.flags && state.flags.cupboardOpened) {
+    if (loc === 'kitchen' && state.flags && state.flags.cupboardOpened) {
       return 'assets/img/kitchen_open.png';
     }
-    if (state.location === 'marcs_room' && state.flags && state.flags.marcShaved) {
+    if (loc === 'marcs_room' && state.flags && state.flags.marcShaved) {
       return 'assets/img/marcs_room_bald.png';
     }
-    if (state.location === 'greenys_room' && state.flags && state.flags.duvetGiven) {
+    if (loc === 'greenys_room' && state.flags && state.flags.duvetGiven) {
       return 'assets/img/greenys_room_noduv.png';
     }
-    if (state.location === 'stus_room' && state.flags && state.flags.stuWrenchGiven) {
+    if (loc === 'stus_room' && state.flags && state.flags.stuWrenchGiven) {
       return 'assets/img/stus_room_nowrench.png';
     }
-    if (state.location === 'the_albany' && state.flags && state.flags.harveyShaved) {
+    if (loc === 'the_albany' && state.flags && state.flags.harveyShaved) {
       return 'assets/img/the_albany_noclippers.png';
     }
-    var room = getRoom(state);
+    var room = HANGOVER.ROOMS ? HANGOVER.ROOMS[loc] : getRoom(state);
     return room ? room.image : null;
   }
 
@@ -305,7 +308,7 @@
         syncRoomPicture(state);
         outs.push({
           type: 'alert',
-          speakerId: 'tony',
+          speakerId: 'tony_kitchen',
           speakerName: T('ui.chat.tonyFuriousSpeaker'),
           text: T('commands.tonyAlertQuote')
         });
@@ -2719,6 +2722,7 @@
       }
       if (!cached.complete && onReady) {
         cached.addEventListener('load', onReady, { once: true });
+        cached.addEventListener('error', onReady, { once: true });
       }
       return cached;
     }
@@ -2744,9 +2748,9 @@
       wrench: 'assets/img/overlays/item_wrench.png'
     };
 
-    function getSceneOverlays(curState) {
+    function getSceneOverlays(curState, locOverride) {
       if (!curState || curState.dead || curState.won) return [];
-      var loc = curState.location;
+      var loc = locOverride || curState.location;
       var overlays = [];
       var handled = {};
 
@@ -2873,7 +2877,7 @@
     };
 
     var ROOM_HEAD_PRELOADS = {
-      kitchen: ['tony'],
+      kitchen: ['tony_kitchen'],
       marcs_room: ['marc_bald'],
       broomfield_road: ['dan_wrench']
     };
@@ -2891,10 +2895,18 @@
       }
       var room = HANGOVER.ROOMS && HANGOVER.ROOMS[loc];
       if (room && room.exits) {
+        var seenNext = {};
         var dirs = Object.keys(room.exits);
         for (var d = 0; d < dirs.length; d++) {
-          var nextRoom = HANGOVER.ROOMS[room.exits[dirs[d]]];
-          if (nextRoom && nextRoom.image) getSceneImageAsset(nextRoom.image);
+          var nextId = room.exits[dirs[d]];
+          if (!nextId || seenNext[nextId]) continue;
+          seenNext[nextId] = true;
+          var nextImg = getRoomImage(curState, nextId);
+          if (nextImg) getSceneImageAsset(nextImg);
+          var nextOvs = getSceneOverlays(curState, nextId);
+          for (var oi = 0; oi < nextOvs.length; oi++) {
+            getSceneImageAsset(nextOvs[oi].src);
+          }
         }
       }
     }
@@ -2911,9 +2923,14 @@
         ovImgs.push(getSceneImageAsset(ovs[i].src, renderSceneCanvas));
       }
 
-      // Keep the previous frame on screen while the new room image downloads (no black flash)
+      // Hold the previous frame until BOTH the base room image and all overlays finish loading
       if (!baseImg || !baseImg.complete || baseImg.naturalWidth <= 0) {
         return;
+      }
+      for (var w = 0; w < ovImgs.length; w++) {
+        if (ovImgs[w] && !ovImgs[w].complete) {
+          return;
+        }
       }
 
       ctx.imageSmoothingEnabled = false;
