@@ -421,15 +421,23 @@
 
     var rating = completionPct;
     if (state.won) rating += 4;
-    if (state.hp >= 85) rating += 8;
-    else if (state.hp >= 60) rating += 5;
+    if (state.hp >= 85) rating += 6;
+    else if (state.hp >= 60) rating += 4;
     else if (state.hp >= 40) rating += 2;
-    if (dmgEvents === 0) rating += 6;
-    else if (dmgEvents <= 2) rating += 3;
+    if (dmgEvents === 0) rating += 5;
+    else if (dmgEvents <= 3) rating += 2;
     rating -= state.deaths * 12;
-    rating -= Math.max(0, dmgEvents - 1) * 2;
-    rating -= hintsUsed * 1;
-    if (!state.won) rating = Math.min(rating, 45);
+    rating -= Math.max(0, dmgEvents - 3) * 2;
+    rating -= Math.floor(Math.max(0, dmgTaken - 45) / 20);
+    rating -= hintsUsed * 5;
+    if (hintsUsed > 0 || state.deaths > 0 || !hasOrStaged(state, 'mars_milkshake')) {
+      rating = Math.min(rating, 99);
+    }
+    if (!state.won) {
+      rating = Math.min(rating, 45);
+    } else if (state.deaths <= 1) {
+      rating = Math.max(34, rating);
+    }
     rating = Math.max(0, Math.min(115, rating));
 
     var grade = 'F';
@@ -691,7 +699,7 @@
       sfx: ['menu'],
       outputs: [
         {
-          type: 'sys',
+          type: 'text',
           text: T('minigames.kitchen_toast.leadInText')
         }
       ]
@@ -1294,7 +1302,7 @@
         sfx: ['step', 'menu'],
         outputs: [
           {
-            type: 'sys',
+            type: 'text',
             text: T('minigames.harvey_shave.leadInText')
           }
         ]
@@ -1488,7 +1496,7 @@
             actionScene: 'f1_greeny',
             recordUndo: true,
             sfx: ['menu'],
-            outputs: [{ type: 'sys', text: T('minigames.f1_greeny.rematchLeadIn') }]
+            outputs: [{ type: 'text', text: T('minigames.f1_greeny.rematchLeadIn') }]
           };
         }
         if (hasItem(state, 'stella')) {
@@ -2355,6 +2363,7 @@
     var historyIdx = -1;
     var lastImagePath = null;
     var openMenu = null;
+    var hoveredMapRoomId = null;
     var scrollTimer = null;
     var browserFsPreferred = false;
     var lastReport = null;
@@ -3087,6 +3096,72 @@
       albany_gents:     { rect: [134, 84, 18, 17], tagKey: 'ui.minimapTags.albany_gents' }
     };
 
+    function canUseMapNavigation() {
+      return !!(
+        state &&
+        state.phase === 'playing' &&
+        !state.dead &&
+        !state.won &&
+        !introRevealActive &&
+        !activeAction &&
+        !activeCutscene &&
+        !pendingActionLeadIn &&
+        !activeActionWipe &&
+        !slotModalMode
+      );
+    }
+
+    function getReachableExitMap(curState) {
+      var map = {};
+      if (!curState || curState.phase !== 'playing' || curState.dead || curState.won) return map;
+      var room = getRoom(curState);
+      if (!room || !room.exits) return map;
+      var labels = room.exitLabels || {};
+      var order = ['n', 's', 'e', 'w', 'nw', 'sw', 'u', 'd', 'in', 'out'];
+      for (var i = 0; i < order.length; i++) {
+        var d = order[i];
+        var target = room.exits[d];
+        if (!target) continue;
+        if (!map[target] || labels[d]) {
+          map[target] = d;
+        }
+      }
+      return map;
+    }
+
+    function getMinimapRoomAt(mx, my) {
+      var hqKeys = Object.keys(HQ_FLOOR_SHAPES);
+      for (var i = 0; i < hqKeys.length; i++) {
+        var id = hqKeys[i];
+        var rects = HQ_FLOOR_SHAPES[id].rects;
+        for (var j = 0; j < rects.length; j++) {
+          var r = rects[j];
+          if (mx >= r[0] && mx < r[0] + r[2] && my >= r[1] && my < r[1] + r[3]) {
+            return id;
+          }
+        }
+      }
+      // Stepped staircase acts as a shortcut between Lower Landing and Broomfield Rd
+      if (mx >= 60 && mx < 80 && my >= 76 && my < 86) {
+        if (state.location === 'lower_landing') return 'broomfield_road';
+        if (state.location === 'broomfield_road') return 'lower_landing';
+      }
+      var stKeys = Object.keys(STREET_SHAPES);
+      for (var s = 0; s < stKeys.length; s++) {
+        var sid = stKeys[s];
+        var sr = STREET_SHAPES[sid].rect;
+        if (mx >= sr[0] && mx < sr[0] + sr[2] && my >= sr[1] && my < sr[1] + sr[3]) {
+          return sid;
+        }
+      }
+      return null;
+    }
+
+    function getReachableFill(isVisited, isHovered) {
+      if (isHovered) return '#346AA0';
+      return isVisited ? '#162A42' : '#28527A';
+    }
+
     function renderMinimap() {
       if (!elMinimapCanvas) return;
       var ctx = elMinimapCanvas.getContext('2d');
@@ -3095,13 +3170,21 @@
       ctx.fillStyle = '#000000';
       ctx.fillRect(0, 0, 156, 120);
 
+      var reachable = getReachableExitMap(state);
+
       var hqKeys = Object.keys(HQ_FLOOR_SHAPES);
       for (var i = 0; i < hqKeys.length; i++) {
         var id = hqKeys[i];
         var spec = HQ_FLOOR_SHAPES[id];
         var isHere = state.location === id;
         var visited = !!(state.visitedRooms && state.visitedRooms[id]);
-        var fill = isHere ? '#FFFFFF' : visited ? '#1C1C1C' : '#080808';
+        var isReach = !!reachable[id];
+        var isHov = isReach && hoveredMapRoomId === id;
+        var fill = isHere
+          ? '#FFFFFF'
+          : isReach
+            ? getReachableFill(visited, isHov)
+            : (visited ? '#1C1C1C' : '#080808');
         var edge = isHere ? '#FFFFFF' : visited ? '#9E9E9E' : '#3C3C3C';
 
         for (var j = 0; j < spec.rects.length; j++) {
@@ -3123,7 +3206,14 @@
       }
 
       // Stepped staircase inside [60, 76, 20, 10]
-      ctx.fillStyle = '#141414';
+      var stairTarget = state.location === 'lower_landing'
+        ? 'broomfield_road'
+        : (state.location === 'broomfield_road' ? 'lower_landing' : null);
+      var stairReach = !!(stairTarget && reachable[stairTarget]);
+      var stairVis = !!(stairTarget && state.visitedRooms && state.visitedRooms[stairTarget]);
+      ctx.fillStyle = stairReach
+        ? getReachableFill(stairVis, hoveredMapRoomId === stairTarget)
+        : '#141414';
       ctx.fillRect(60, 76, 20, 10);
       ctx.strokeStyle = '#6E6E6E';
       ctx.lineWidth = 1;
@@ -3173,18 +3263,22 @@
         var sr = st.rect;
         var stHere = state.location === sid;
         var stVis = !!(state.visitedRooms && state.visitedRooms[sid]);
+        var stReach = !!reachable[sid];
+        var stHov = stReach && hoveredMapRoomId === sid;
 
         if (stHere) {
           ctx.fillStyle = '#FFFFFF';
           ctx.fillRect(sr[0], sr[1], sr[2], sr[3]);
           ctx.fillStyle = '#000000';
         } else {
-          ctx.fillStyle = stVis ? '#1C1C1C' : '#080808';
+          ctx.fillStyle = stReach
+            ? getReachableFill(stVis, stHov)
+            : (stVis ? '#1C1C1C' : '#080808');
           ctx.fillRect(sr[0], sr[1], sr[2], sr[3]);
           ctx.strokeStyle = stVis ? '#9E9E9E' : '#3C3C3C';
           ctx.lineWidth = 1;
           ctx.strokeRect(sr[0] + 0.5, sr[1] + 0.5, sr[2] - 1, sr[3] - 1);
-          ctx.fillStyle = '#C8C8C8';
+          ctx.fillStyle = stHov ? '#FFFFFF' : (stReach ? '#E2E2E2' : '#C8C8C8');
         }
         if (stHere || stVis) {
           ctx.fillText(T(st.tagKey), sr[0] + Math.floor(sr[2] / 2), sr[1] + Math.floor(sr[3] / 2) + 1);
@@ -3192,6 +3286,55 @@
       }
       ctx.textAlign = 'left';
       ctx.textBaseline = 'alphabetic';
+    }
+
+    if (elMinimapCanvas) {
+      elMinimapCanvas.addEventListener('pointermove', function (ev) {
+        if (!canUseMapNavigation()) {
+          if (hoveredMapRoomId !== null) {
+            hoveredMapRoomId = null;
+            elMinimapCanvas.classList.remove('is-clickable');
+            renderMinimap();
+          }
+          return;
+        }
+        var rect = elMinimapCanvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        var mx = (ev.clientX - rect.left) * (156 / rect.width);
+        var my = (ev.clientY - rect.top) * (120 / rect.height);
+        var hitId = getMinimapRoomAt(mx, my);
+        var reachable = getReachableExitMap(state);
+        var nextHover = (hitId && reachable[hitId]) ? hitId : null;
+        elMinimapCanvas.classList.toggle('is-clickable', !!nextHover);
+        if (nextHover !== hoveredMapRoomId) {
+          hoveredMapRoomId = nextHover;
+          renderMinimap();
+        }
+      });
+
+      elMinimapCanvas.addEventListener('pointerleave', function () {
+        elMinimapCanvas.classList.remove('is-clickable');
+        if (hoveredMapRoomId !== null) {
+          hoveredMapRoomId = null;
+          renderMinimap();
+        }
+      });
+
+      elMinimapCanvas.addEventListener('click', function (ev) {
+        if (!canUseMapNavigation()) return;
+        var rect = elMinimapCanvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        var mx = (ev.clientX - rect.left) * (156 / rect.width);
+        var my = (ev.clientY - rect.top) * (120 / rect.height);
+        var hitId = getMinimapRoomAt(mx, my);
+        var reachable = getReachableExitMap(state);
+        var dir = hitId && reachable[hitId];
+        if (!dir) return;
+        ev.stopPropagation();
+        hoveredMapRoomId = null;
+        elMinimapCanvas.classList.remove('is-clickable');
+        runCommand(dir);
+      });
     }
 
     function renderExitsBar() {
@@ -3244,18 +3387,47 @@
           if (!labels[dir] && (labeledTargets[targetId] || shownTargets[targetId])) return;
           shownTargets[targetId] = true;
 
+          var isVisitedTarget = !!(state.visitedRooms && state.visitedRooms[targetId]);
           var btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'exit-btn';
+          btn.className = 'exit-btn ' + (isVisitedTarget ? 'is-visited' : 'is-unvisited');
           btn.setAttribute('data-dir', dir);
+          btn.setAttribute('data-target-room', targetId);
           btn.disabled = !!(introRevealActive || activeAction || activeCutscene || pendingActionLeadIn || activeActionWipe);
           var btnLabel = HANGOVER.formatExitButtonLabel
             ? HANGOVER.formatExitButtonLabel(room, dir, state)
             : (labels[dir] || dir.toUpperCase());
           btn.textContent = '[' + btnLabel + ']';
+          btn.addEventListener('mouseenter', function () {
+            if (!canUseMapNavigation()) return;
+            if (hoveredMapRoomId !== targetId) {
+              hoveredMapRoomId = targetId;
+              renderMinimap();
+            }
+          });
+          btn.addEventListener('mouseleave', function () {
+            if (hoveredMapRoomId === targetId) {
+              hoveredMapRoomId = null;
+              renderMinimap();
+            }
+          });
+          btn.addEventListener('focus', function () {
+            if (!canUseMapNavigation()) return;
+            if (hoveredMapRoomId !== targetId) {
+              hoveredMapRoomId = targetId;
+              renderMinimap();
+            }
+          });
+          btn.addEventListener('blur', function () {
+            if (hoveredMapRoomId === targetId) {
+              hoveredMapRoomId = null;
+              renderMinimap();
+            }
+          });
           btn.addEventListener('click', function (ev) {
             ev.stopPropagation();
             if (introRevealActive || activeAction || activeCutscene || pendingActionLeadIn || activeActionWipe || slotModalMode) return;
+            hoveredMapRoomId = null;
             runCommand(dir);
           });
           elExitsBar.appendChild(btn);
@@ -5853,6 +6025,7 @@
       else if (entry.type === 'sys') div.className += ' entry-sys';
       else if (entry.type === 'sms') div.className += ' entry-sms';
       else if (entry.type === 'hurt') div.className += ' entry-hurt';
+      else if (entry.type === 'minigame') div.className += ' entry-minigame';
       else if (entry.type === 'death') div.className += ' entry-death';
       else if (entry.type === 'win') div.className += ' entry-win';
 
@@ -6434,6 +6607,8 @@
       if (elMoney) elMoney.textContent = T('ui.topBar.cash', { money: state.money || 0 });
       elClock.textContent = state.dead ? T('ui.topBar.ripClock') : formatClock(state.moves);
 
+      hoveredMapRoomId = null;
+      if (elMinimapCanvas) elMinimapCanvas.classList.remove('is-clickable');
       elMinimapBox.hidden = false;
       renderMinimap();
       renderExitsBar();
@@ -7094,6 +7269,10 @@
       }
 
       if (result.actionScene) {
+        var mgControls = T('minigames.' + result.actionScene + '.controlsHint');
+        if (mgControls) {
+          appendEntry({ type: 'minigame', text: mgControls });
+        }
         queueActionSceneWithLeadIn(result.actionScene);
       }
 

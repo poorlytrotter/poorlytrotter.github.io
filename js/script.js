@@ -269,7 +269,7 @@ window.POORLY_TROTTER_SCRIPT = {
       "enterTitle": "THE ALBANY : THE GENTS",
       "hudTemplate": "HAIRS:{shaved}/{total}  NICKS:{nicks}  HP:{hp}",
       "gateTitle": "HARVEY'S TRIM",
-      "gateL1": "Shave all 12 hairs. Don't nick Harvey.",
+      "gateL1": "Move the clippers with your mouse, arrow keys, or finger to shave all 12 hairs without nicking Harvey.",
       "gateL2": "",
       "gateL3": "",
       "activePlaceholder": "Move clippers over hairs, avoid Harvey...",
@@ -282,9 +282,10 @@ window.POORLY_TROTTER_SCRIPT = {
         "\"CAREFUL WITH THOSE!\" -10 HP",
         "\"EASY DOWN THERE!\" -10 HP"
       ],
-      "leadInText": "Harvey paces nervously in The Albany Gents clutching the BaByliss clippers.\n[ACTION SCENE: Shave all 12 spindly hairs off his wobbling balls, don't nick his nads!]",
+      "leadInText": "Harvey paces nervously in The Albany Gents clutching the BaByliss clippers.",
       "winText": "SURGICAL PRECISION IN THE ALBANY GENTS! You trim every last spindly hair cleanly away without damaging the shaft or satchel too badly. Harvey lets out a trembling sigh of relief and presses the heavy-duty BaByliss clippers into your palm.\n[Taken: Hair Clippers]",
-      "bailText": "You click off the buzzing clippers while Harvey grabs a bar ice pack. Type SHAVE HARVEY to try again."
+      "bailText": "You click off the buzzing clippers while Harvey grabs a bar ice pack. Type SHAVE HARVEY to try again.",
+      "controlsHint": "Move the clippers with your mouse, arrow keys, or finger to shave all 12 hairs without nicking Harvey."
     },
     "f1_greeny": {
       "enterTitle": "F1 2010",
@@ -293,28 +294,30 @@ window.POORLY_TROTTER_SCRIPT = {
       "canvasLap": "LAP {lap}/3",
       "canvasPct": "{pct}%",
       "gateTitle": "F1 2010: SILVERSTONE",
-      "gateL1": "Steer left or right to dodge cars.",
+      "gateL1": "Use arrow keys or tap the left or right side of the screen to dodge cars.",
       "gateL2": "",
       "gateL3": "",
       "activePlaceholder": "Steer with keys or tapping screen",
       "shuntFlash": "SHUNT! {hits}/3",
-      "rematchLeadIn": "[ACTION SCENE: XBOX 360 F1 — Steer LEFT/RIGHT (or tap sides) to dodge cars and win your duvet]",
+      "rematchLeadIn": "Greeny hands you the wired Xbox 360 pad and restarts Silverstone.",
       "winText": "CHEQUERED FLAG AT SILVERSTONE! You dive inside the final corner and win. He tugs the hem of his shirt down muttering \"Hope he dies in a fire\" and shoves your duvet off the bare mattress.\n[Taken: Thick Duvet]",
-      "crashText": "Greeny reigns supreme and keeps the duvet... Type PLAY F1 for a rematch."
+      "crashText": "Greeny reigns supreme and keeps the duvet... Type PLAY F1 for a rematch.",
+      "controlsHint": "Use arrow keys or tap the left or right side of the screen to dodge cars."
     },
     "kitchen_toast": {
       "enterTitle": "HQ KITCHEN : BEANS CRISIS",
       "hudTemplate": "BEANS:{hits}/{needed}  FAG BUTTS:{badHits}/{maxBadHits}  TIME:{sec}s",
       "gateTitle": "DROPPED BEANS",
-      "gateL1": "Click 8 flying beans. Avoid the fag butts.",
+      "gateL1": "Click or tap 8 flying beans to catch them, and avoid the fag butts.",
       "gateL2": "",
       "gateL3": "",
       "activePlaceholder": "Click the beans, avoid the fags",
       "beanFlash": "BEAN {hits}/{needed}!",
       "fagFlash": "FAG BUTT! {badHits}/{maxBadHits}",
-      "leadInText": "You tip the steaming Heinz beans toward your golden toast, then your spaz hands slip! Baked beans fly everywhere!\n[ACTION SCENE: Catch 8 flying beans and avoid the fags]",
+      "leadInText": "You tip the steaming Heinz beans toward your golden toast, then your spaz hands slip! Baked beans fly everywhere!",
       "winText": "You catch 8 flying baked beans cleanly onto the toast and avoid most of the fags.\n[Taken: Plate of Beans on Toast]",
-      "failText": "You shat it! You'll have to try again lad."
+      "failText": "You shat it! You'll have to try again lad.",
+      "controlsHint": "Click or tap 8 flying beans to catch them, and avoid the fag butts."
     }
   },
   "hazards": {
