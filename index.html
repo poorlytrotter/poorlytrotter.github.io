@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Poorly Trotter Standalone Build -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Poorly Trotter — The Tale of the HQ Hangover</title>
+  <meta name="description" content="Poorly Trotter: a retro illustrated text adventure. Manage your hangover health, talk to flatmates, dodge hazards, and recover in bed.">
+  <script src="js/script.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="game-shell">
+    <!-- 1988 Monochrome Title Screen -->
+    <section id="title-screen" aria-label="Poorly Trotter Title Screen">
+      <div id="title-art-wrap">
+        <img id="title-image" src="assets/img/title_screen.png" alt="Poorly Trotter — Coventry flatshare kitchen" width="320" height="180">
+      </div>
+      <h1 id="title-heading">POORLY TROTTER</h1>
+      <p id="title-sub">The Tale of the HQ Hangover</p>
+      <p id="title-byline">A text adventure by TKBum</p>
+      <div id="title-menu">
+        <button id="btn-start-new" class="title-btn" type="button">[START NEW GAME]</button>
+        <button id="btn-continue" class="title-btn" type="button" hidden>[CONTINUE SAVED GAME]</button>
+        <button id="btn-title-sound" class="title-btn" type="button">[SOUND: ON]</button>
+        <button id="btn-title-fullscreen" class="title-btn" type="button">[FULL SCREEN: OFF]</button>
+      </div>
+      <p id="title-foot">Press ENTER or select START</p>
+    </section>
+
+    <!-- Main Game Interface -->
+    <div id="game-ui" hidden>
+      <header id="top-bar">
+        <span id="loc-name">KITCHEN</span>
+        <span id="hp-display" role="meter" aria-label="Health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+          <span class="hp-label">HP</span>
+          <canvas id="hp-canvas" width="100" height="14" aria-hidden="true"></canvas>
+          <span id="hp-num">100</span>
+        </span>
+        <span id="money-display" aria-label="Cash">£0</span>
+        <span id="clock-display">11:42AM</span>
+      </header>
+
+      <section id="cutscene-stage" aria-live="polite" hidden>
+        <div id="cutscene-hud">
+          <span id="cutscene-title"></span>
+          <div id="cutscene-pips" aria-hidden="true"></div>
+          <button id="cutscene-skip-btn" type="button">[SKIP &gt;&gt;]</button>
+        </div>
+        <div id="cutscene-viewport">
+          <canvas id="cutscene-canvas" width="320" height="180"></canvas>
+        </div>
+        <div id="cutscene-foot">
+          <div id="cutscene-caption"></div>
+        </div>
+      </section>
+
+      <section id="media-row">
+        <div id="picture-pane" aria-live="polite">
+          <div id="picture-stage">
+            <canvas id="scene-canvas" width="320" height="180" role="img" aria-label="Scene view"></canvas>
+            <canvas id="ending-canvas" width="320" height="180" hidden></canvas>
+
+            <div id="action-hud" hidden>
+              <span id="action-hud-stats"></span>
+              <button id="action-bail-btn" type="button" hidden>[BAIL]</button>
+            </div>
+            <div id="action-viewport" hidden>
+              <canvas id="action-canvas" width="640" height="360"></canvas>
+              <div id="action-flash" hidden></div>
+              <div id="action-gate" hidden>
+                <div id="action-gate-box">
+                  <div id="action-gate-title"></div>
+                  <div id="action-gate-l1"></div>
+                  <div id="action-gate-l2"></div>
+                  <div id="action-gate-l3"></div>
+                  <button id="action-start-btn" type="button">[ CLICK / TAP TO START ]</button>
+                </div>
+              </div>
+            </div>
+            <div id="action-foot" hidden>
+              <button id="action-left-btn" class="action-steer-btn" type="button">&lt;&lt;&lt; LEFT (A/TAP)</button>
+              <button id="action-right-btn" class="action-steer-btn" type="button">RIGHT (D/TAP) &gt;&gt;&gt;</button>
+            </div>
+          </div>
+          <div id="ending-caption" hidden></div>
+        </div>
+        <div id="minimap-box" title="Live HQ Floorplan">
+          <canvas id="minimap-canvas" width="156" height="120"></canvas>
+        </div>
+      </section>
+
+      <nav id="filofax-bar" aria-label="Game menus">
+        <div class="ff-tab-wrap">
+          <button class="ff-tab" type="button" data-menu="files" aria-expanded="false">Files</button>
+          <div class="ff-menu ff-left" id="menu-files" hidden></div>
+        </div>
+        <div class="ff-tab-wrap">
+          <button class="ff-tab" type="button" data-menu="actions" aria-expanded="false">Actions</button>
+          <div class="ff-menu ff-right" id="menu-actions" hidden></div>
+        </div>
+        <div class="ff-tab-wrap">
+          <button class="ff-tab" type="button" data-menu="goodies" aria-expanded="false">Goodies</button>
+          <div class="ff-menu ff-right" id="menu-goodies" hidden></div>
+        </div>
+      </nav>
+      <div id="exits-bar" aria-label="Available exits"></div>
+
+      <main id="output" aria-live="polite">
+        <form id="prompt-form" class="prompt-line" autocomplete="off">
+          <label id="prompt-char" for="cmd-input">&gt;</label>
+          <input
+            id="cmd-input"
+            type="text"
+            enterkeyhint="go"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-label="Command prompt"
+          >
+        </form>
+      </main>
+
+      <section id="results-pane" aria-live="polite" hidden></section>
+    </div>
+
+    <!-- 3-Slot Visual Save / Continue Modal -->
+    <div id="slot-modal" role="dialog" aria-modal="true" aria-labelledby="slot-modal-title" hidden>
+      <div class="slot-modal-box">
+        <div class="slot-modal-hdr">
+          <span id="slot-modal-title">SAVE GAME</span>
+          <button id="slot-modal-close" type="button">[X CANCEL]</button>
+        </div>
+        <div id="slot-modal-grid"></div>
+        <div id="slot-modal-foot">SELECT SLOT 1-3</div>
+      </div>
+    </div>
+  </div>
+
+  <script>window.HANGOVER_INLINE_IMAGES = {};</script>
+  <script src="js/engine_1.js"></script>
+  <script src="js/engine_2.js"></script>
+  <script src="js/engine_3.js"></script>
+  <script src="js/engine_4.js"></script>
+</body>
+</html>
