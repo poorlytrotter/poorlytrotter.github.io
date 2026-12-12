@@ -236,6 +236,9 @@
   function getRoomImage(state) {
     if (state.dead) return HANGOVER.CONFIG.ripImage;
     if (state.won) return HANGOVER.CONFIG.winImage;
+    if (state.location === 'kitchen' && state.flags && state.flags.tonyInKitchen) {
+      return 'assets/img/kitchen_tony.png';
+    }
     if (state.location === 'kitchen' && state.flags && state.flags.cupboardOpened) {
       return 'assets/img/kitchen_open.png';
     }
@@ -2693,8 +2696,9 @@
       var handled = {};
 
       if (loc === 'kitchen') {
+        var tonyHere = !!(curState.flags && curState.flags.tonyInKitchen);
         if (roomHasItem(curState, 'kitchen', 'mobile')) {
-          overlays.push({ src: 'assets/img/overlays/item_mobile.png', x: 186, y: 144 });
+          if (!tonyHere) overlays.push({ src: 'assets/img/overlays/item_mobile.png', x: 186, y: 144 });
           handled.mobile = true;
         }
         if (roomHasItem(curState, 'kitchen', 'beans') || roomHasItem(curState, 'kitchen', 'opened_beans')) {
@@ -2710,7 +2714,7 @@
           handled.bread = true;
         }
         if (roomHasItem(curState, 'kitchen', 'paracetamol')) {
-          overlays.push({ src: 'assets/img/overlays/item_paracetamol.png', x: 224, y: 86 });
+          if (!tonyHere) overlays.push({ src: 'assets/img/overlays/item_paracetamol.png', x: 224, y: 86 });
           handled.paracetamol = true;
         }
         if (curState.flags && curState.flags.cupboardOpened) {
@@ -2728,9 +2732,6 @@
             x: 119,
             y: 152
           });
-        }
-        if (curState.flags && curState.flags.tonyInKitchen) {
-          overlays.push({ src: 'assets/img/overlays/npc_tony_kitchen.png', x: 148, y: 78 });
         }
       } else if (loc === 'living_room') {
         if (!curState.flags.stellaTaken) {
