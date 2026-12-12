@@ -1291,7 +1291,7 @@ window.POORLY_TROTTER_SCRIPT = {
           "replies": [
             "\"WHADDAYONABOUT?!\" Stu grins, whacking the radiator once. \"Master of Puppets, top-tier riffage!\"",
             "\"TIN TIN! Tell you what, two European Cups—don't see West Brom having those eh?\"",
-            "\"Is my arese bleeding?\""
+            "\"Is my arse bleeding?\""
           ]
         },
         "stu_insult": {
