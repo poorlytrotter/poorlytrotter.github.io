@@ -131,8 +131,8 @@ window.POORLY_TROTTER_SCRIPT = {
       "altScreen": "Slot {n} screen"
     },
     "endingCaptions": [
-      "POORLY TROTTER : HANGOVER 0% CURED!",
-      "BEANS + POWERADE + FAN + DUVET = BEST BLOKE IN THE WORLD",
+      "BOING BOING!",
+      "I'M THE BEST BLOKE IN THE WORLD",
       "FUCK THE NEIGHBOURS"
     ],
     "miniScore": {
@@ -206,7 +206,7 @@ window.POORLY_TROTTER_SCRIPT = {
         "C": "Passable survival, nothing a big fat curry for dinner won't fix",
         "D": "Barely limped back under the duvet, bit of a shit result really pal.",
         "E": "Dragged yourself over the line smelling faintly of stale wank - must try harder.",
-        "F": "Absolute tosh attempt. You feel worse than when you woke up. Wanker."
+        "F": "Absolute tosh attempt. You should be ashamed of yourself. Wanker."
       },
       "kit": {
         "fan": "FAN",
@@ -224,15 +224,15 @@ window.POORLY_TROTTER_SCRIPT = {
         "caption": "You are Sean Turner. You wake on the broken HQ kitchen tiles with zero memory of the previous night."
       },
       {
-        "title": "TOSH HEAD",
-        "caption": "Ugh... your skull feels like it's been arsehole shagged."
+        "title": "POORLY HEAD",
+        "caption": "Ugh... your skull feels like utter tosh."
       },
       {
         "title": "WHAT TO DO?",
         "caption": "You haul yourself upright and try to devise a plan for recovery."
       },
       {
-        "title": "THE HANGOVER CURE",
+        "title": "THE FINAL SOLUTION",
         "caption": "Four essentials are needed: Fan, Duvet, Powerade, and Beans on Toast."
       }
     ],
@@ -282,7 +282,7 @@ window.POORLY_TROTTER_SCRIPT = {
         "\"CAREFUL WITH THOSE!\" -10 HP",
         "\"EASY DOWN THERE!\" -10 HP"
       ],
-      "leadInText": "Harvey paces nervously in The Albany Gents clutching the BaByliss clippers.\n[ACTION SCENE: Shave all 12 spindly hairs off his wobbling balls — DO NOT nick him!]",
+      "leadInText": "Harvey paces nervously in The Albany Gents clutching the BaByliss clippers.\n[ACTION SCENE: Shave all 12 spindly hairs off his wobbling balls, don't nick his nads!]",
       "winText": "SURGICAL PRECISION IN THE ALBANY GENTS! You trim every last spindly hair cleanly away without damaging the shaft or satchel too badly. Harvey lets out a trembling sigh of relief and presses the heavy-duty BaByliss clippers into your palm.\n[Taken: Hair Clippers]",
       "bailText": "You click off the buzzing clippers while Harvey grabs a bar ice pack. Type SHAVE HARVEY to try again."
     },
@@ -299,8 +299,8 @@ window.POORLY_TROTTER_SCRIPT = {
       "activePlaceholder": "Steer with keys or tapping screen",
       "shuntFlash": "SHUNT! {hits}/3",
       "rematchLeadIn": "[ACTION SCENE: XBOX 360 F1 — Steer LEFT/RIGHT (or tap sides) to dodge cars and win your duvet]",
-      "winText": "CHEQUERED FLAG AT SILVERSTONE! You dive inside Greeny at the final corner and win. He tugs the hem of his shirt down muttering \"Hope he dies in a fire\" and shoves your duvet off the bare mattress.\n[Taken: Thick Duvet]",
-      "crashText": "Greeny wins and keeps the duvet... Type PLAY F1 for a rematch."
+      "winText": "CHEQUERED FLAG AT SILVERSTONE! You dive inside the final corner and win. He tugs the hem of his shirt down muttering \"Hope he dies in a fire\" and shoves your duvet off the bare mattress.\n[Taken: Thick Duvet]",
+      "crashText": "Greeny reigns supreme and keeps the duvet... Type PLAY F1 for a rematch."
     },
     "kitchen_toast": {
       "enterTitle": "HQ KITCHEN : BEANS CRISIS",
@@ -312,8 +312,8 @@ window.POORLY_TROTTER_SCRIPT = {
       "activePlaceholder": "Click the beans, avoid the fags",
       "beanFlash": "BEAN {hits}/{needed}!",
       "fagFlash": "FAG BUTT! {badHits}/{maxBadHits}",
-      "leadInText": "You tip the steaming Heinz beans toward your golden toast, then your shaky hungover hands slip! Baked beans fly everywhere across the kitchen counter!\n[ACTION SCENE: Catch 8 flying beans and avoid the fags]",
-      "winText": "You catch 8 flying baked beans cleanly onto the golden toast and avoid most of the fags.\n[Taken: Plate of Beans on Toast]",
+      "leadInText": "You tip the steaming Heinz beans toward your golden toast, then your spaz hands slip! Baked beans fly everywhere!\n[ACTION SCENE: Catch 8 flying beans and avoid the fags]",
+      "winText": "You catch 8 flying baked beans cleanly onto the toast and avoid most of the fags.\n[Taken: Plate of Beans on Toast]",
       "failText": "You shat it! You'll have to try again lad."
     }
   },
@@ -321,18 +321,18 @@ window.POORLY_TROTTER_SCRIPT = {
     "tony_crisps": {
       "title": "SMOKY BACON RECKONING",
       "epitaph": "R.I.P. BIG FAT PIG - SLAIN BY MULTIPACK LAW",
-      "hitText": "You crack open the sealed Smoky Bacon multipack. Somewhere off in the distance, Tony's radar pings. He sprints up in his West Brom shirt, slaps the bag out of your hand, and clips you round the ear (-40 HP). \"THERE'S AN OPEN BAG RIGHT THERE!\"",
-      "fatalText": "You crack open the sealed Smoky Bacon multipack. Tony storms upstairs in his West Brom shirt, roars \"GREEDY PIG!\", and force-feeds you all six packets until you ascend in pork-flavoured dust."
+      "hitText": "You crack open the sealed Smoky Bacon multipack. Somewhere off in the distance, Tony's radar pings. He sprints up, slaps the bag out of your hand, and clips you round the ear (-40 HP). \"THERE'S AN OPEN BAG RIGHT THERE!\"",
+      "fatalText": "You crack open the sealed Smoky Bacon multipack. Tony storms upstairs, roars \"GREEDY PIG!\", and force-feeds you all six packets until you choke to death in horrific fashion."
     },
     "jamie_foosball": {
       "title": "PARATROOPER FOOSBALL",
-      "epitaph": "R.I.P. BIG FAT PIG - FIVE-BARRED IN COVENTRY",
+      "epitaph": "R.I.P. BIG FAT PIG - CHARLIED TO DEATH",
       "hitText": "\"YES, PIGGY!\" Found bellows, smashes the ball so hard it bounces out the table and clocks you right in the eye (-35 HP).",
       "fatalText": "\"YES, PIGGY! WINNER RAILS A LINE!\" You manage to win 3-2 but then remember what the prize is... Found grabs you by the scruff of the neck and forces a fat line up your snout, causing you to have an enormous heart attack and also a stroke as well."
     },
     "estonian_malware": {
       "title": "ESTONIAN POP-UP SURGE",
-      "epitaph": "R.I.P. BIG FAT PIG - UPLOADED TO TARTU",
+      "epitaph": "R.I.P. BIG FAT PIG - IT'S THE GAS MAN!",
       "hitText": "You click \"HOT ESTONIAN SINGLES\". Four hundred malware windows pop up, and the flashing colours cause your headache to kick up a notch (-30 HP).",
       "fatalText": "You click the flashing banner. So many virus windows pop up, it causes the PC to explode. The explosion ruptures a local gas main and destroys 24 properties on Broomfield Road. 74 confirmed dead, 112 seriously injured"
     },
@@ -387,25 +387,25 @@ window.POORLY_TROTTER_SCRIPT = {
     "stairs_stumble": {
       "title": "STAIRCASE TUMBLE",
       "epitaph": "R.I.P. BIG FAT PIG - STAIRWAY TO ABATTOIR",
-      "hitText": "Halfway down the stairs where it hooks right, your dizzy foot misses a step and your tailbone bounces off three treads (-15 HP).",
-      "fatalText": "You trip on the top step due to being a spastic and wind up at the front door with your neck snapped in two places. Instant death."
+      "hitText": "You rip on the bottom step and twat your face into the doorframe (-15 HP).",
+      "fatalText": "You trip on the top step due to being a spastic and wind up cumpled in a heap at the bottom with your neck snapped in two places. Instant death."
     },
     "uk_plug": {
       "title": "UPTURNED 3-PIN PLUG",
       "epitaph": "R.I.P. BIG FAT PIG - IMPALED BY 13 AMPS",
       "hitText": "CRUNCH! Your bare heel comes down squarely onto an upturned British 3-pin plug hidden in the carpet (-15 HP). Pure agony.",
-      "fatalText": "Your bare heel skewers itself onto an upturned 13-amp British plug, as you go to pull it out you trip on the beer pong table and fall out the window."
+      "fatalText": "Your bare heel skewers itself onto an upturned 13-amp British plug, as you go to pull it out you trip and fall out the window."
     },
     "sunlight_glare": {
       "title": "BLINDING SUNLIGHT",
       "epitaph": "R.I.P. BIG FAT PIG - DEATH BY SUN",
-      "hitText": "A sudden shaft of pale Sunday daylight lances straight behind your eyeballs like a burning skewer (-10 HP).",
+      "hitText": "The sunlight shining through the window causes your fat head to throb and your hangover to increase (-10 HP).",
       "fatalText": "The clouds part and a beam of direct sunlight amplifies through Wez's glasses and cause the sofa to catch fire. You all burn to death in the flat."
     },
     "slug_slip": {
       "title": "FRESH SLUG TRAIL",
       "epitaph": "R.I.P. BIG FAT PIG - HYDROPLANED ON SLIME",
-      "hitText": "Your sock hits a glistening trail left by Tom Lindsay and shoots clean out from under you, banging your elbow on the bath (-15 HP).",
+      "hitText": "Your foot gets stuck in slug juice and you rip some skin off removing it (-15 HP).",
       "fatalText": "You hydroplane across Tom Lindsay's fresh bathroom trail and crack your cranium squarely on the porcelain rim. You survive, brain dead, hooked up to a spazzometer."
     },
     "dialog_stu_spanner": {
@@ -447,7 +447,7 @@ window.POORLY_TROTTER_SCRIPT = {
     "cokehead_corner": {
       "title": "ALBANY BOOTH SCUFFLE",
       "epitaph": "R.I.P. BIG FAT PIG - CHINNED IN THE ALBANY",
-      "hitText": "Two jittery cokeheads in The Albany corner booth clock you staring at their tray and spit at you (-20 HP).",
+      "hitText": "Two jittery cokeheads in The Albany corner booth spit at you (-20 HP).",
       "fatalText": "The cokeheads swarm you by the bar, fill you in good and proper. You're hospitalised for two weeks, then you succumb to the injuries and become deceased."
     },
     "f1_crash": {
@@ -466,7 +466,7 @@ window.POORLY_TROTTER_SCRIPT = {
       "title": "CLIPPER NICK HAYMAKER",
       "epitaph": "R.I.P. BIG FAT PIG - DECKED IN THE ALBANY GENTS",
       "hitText": "BZZZT-OUCH! You nick Harvey's tender left bollock with the clippers! \"FUCKING HELL, SEAN!\" he bellows, instinctively planting a right hook into your jaw (-10 HP).",
-      "fatalText": "The clippers get knotted up within the folds of Harvey's ballbag. As he rips them off to free his knackers he accidentantly impales them into your neck and you bleed out on the floor."
+      "fatalText": "You get knotted up within the folds of Harvey's ballbag. As he rips the clippers off to free his knackers he accidentantly impales them into your neck and you bleed out on the floor."
     },
     "ste_pig_insult": {
       "title": "TRANSPACIFIC PIG INSULT",
@@ -880,7 +880,7 @@ window.POORLY_TROTTER_SCRIPT = {
         "shoes": "Casual loafers worn shamelessly with bare sunburnt ankles and NO socks.",
         "socks": "Noticeably absent. Little Jack insists socks ruin pedal feedback."
       },
-      "descMain": "Pavement outside The Alcobox off-licence. Parked at the kerb gleams a Lotus Exige beside Little Jack, wearing loafers with no socks.",
+      "descMain": "Pavement outside The Alcobox off-licence. Parked at the kerb gleams a Lotus beside Little Jack, wearing loafers with no socks.",
       "quick": {
         "enterAlcobox": "Enter The Alcobox",
         "talkJack": "Talk Little Jack"
@@ -899,7 +899,7 @@ window.POORLY_TROTTER_SCRIPT = {
         "scratchings": "Heavy racks of Mr Porky Scratchings overhead.",
         "till": "Spotless straight-edge till."
       },
-      "descMain": "Inside The Alcobox off-licence. Jim (\"Laser Beam\") stands behind the counter beneath hanging packs of Mr Porky Scratchings beside a drinks chiller.",
+      "descMain": "Inside The Alcobox off-licence. Jim stands behind the counter beneath hanging packs of Mr Porky Scratchings beside a drinks chiller.",
       "shelfPowerade": "Powerade 4-Pack (£4)",
       "shelfMilkshake": "Mars Milkshake (£2)",
       "shelfHeal": "{itemName} (£2)",
@@ -1282,9 +1282,9 @@ window.POORLY_TROTTER_SCRIPT = {
       ],
       "topics": {
         "stu_london": {
-          "label": "Ask about his dreams",
-          "alreadyGiven": "\"London and pipes, Sean! Already gave you your £5 note.\"",
-          "withWez": "\"London and pipes Sean! Think I saw Wez pissing about with your wallet by the way.\""
+          "label": "Ask what he's up to",
+          "alreadyGiven": "\"Thinking about London and pipes and that, Sean! Already gave you your £5 note.\"",
+          "withWez": "\"Thinking about London and pipes Sean! Think I saw Wez pissing about with your wallet by the way.\""
         },
         "stu_tintin": {
           "label": "Shout \"TIN TIN!\" back at him",
@@ -1409,7 +1409,7 @@ window.POORLY_TROTTER_SCRIPT = {
         "jim_advice": {
           "labelOffer": "Ask for some recovery advice",
           "labelUsed": "Ask for more advice",
-          "usedReply": "\"Steady posture, two litres of water, early bedtime. Works every Sunday.\"",
+          "usedReply": "\"Don't forget to save your game often, too easy to die.\"",
           "giveReply": "Jim guides you through four calm, spotless straight-edge breaths. Your nausea drops a notch.",
           "healLabel": "Jim's Straight-Edge Breathing"
         },
@@ -1566,8 +1566,8 @@ window.POORLY_TROTTER_SCRIPT = {
           "reply": "\"Jim's working in The Alcobox now. Harvey wandered down into The Albany opposite the chippy looking proper shifty about something.\""
         },
         "leave": {
-          "label": "End chat before he combusts",
-          "reply": "You wrap up the chat while Jack squints painfully at the overcast sky."
+          "label": "End chat or something",
+          "reply": "You wrap up the chat while Jack dreams of returning to Dumfries."
         }
       }
     },
