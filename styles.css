@@ -796,6 +796,14 @@ body {
   cursor: pointer;
 }
 
+.exit-btn.is-unvisited {
+  color: #FFFFFF;
+}
+
+.exit-btn.is-visited {
+  color: #A8A8A8;
+}
+
 .exit-btn:hover,
 .exit-btn:focus-visible,
 .exit-btn:active {
@@ -828,6 +836,11 @@ body {
   image-rendering: pixelated;
   image-rendering: crisp-edges;
   background: #000000;
+  touch-action: manipulation;
+}
+
+#minimap-canvas.is-clickable {
+  cursor: pointer;
 }
 
 /* Authentic 4-Tab Corruption Filofax Spiral-Ring Menu Bar */
@@ -2330,4 +2343,9 @@ body.is-hp-heal #hp-display {
 .entry-hurt,
 .chat-text.is-hurt {
   color: #FF5555;
+}
+
+/* Blue highlight for pre-minigame control instructions */
+.entry-minigame {
+  color: #77CCFF;
 }
