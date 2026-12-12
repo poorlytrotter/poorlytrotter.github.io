@@ -387,7 +387,7 @@ window.POORLY_TROTTER_SCRIPT = {
     "stairs_stumble": {
       "title": "STAIRCASE TUMBLE",
       "epitaph": "R.I.P. BIG FAT PIG - STAIRWAY TO ABATTOIR",
-      "hitText": "You rip on the bottom step and twat your face into the doorframe (-15 HP).",
+      "hitText": "You trip on the bottom step and twat your face into the doorframe (-15 HP).",
       "fatalText": "You trip on the top step due to being a spastic and wind up cumpled in a heap at the bottom with your neck snapped in two places. Instant death."
     },
     "uk_plug": {
