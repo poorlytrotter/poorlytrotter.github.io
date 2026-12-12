@@ -5540,7 +5540,6 @@
         if (hasItem(state, 'mobile')) {
           list.push({ label: T('ui.menus.callSte'), cmd: 'call ste' });
         }
-        list.push({ label: T('ui.menus.score'), cmd: 'score' });
         list.push({ label: getTextSpeedLabel(), cmd: 'text speed' });
         list.push({ label: isFullscreenActive() ? T('ui.menus.fullscreenOn') : T('ui.menus.fullscreenOff'), cmd: 'fullscreen' });
         list.push({ label: T('ui.menus.help'), cmd: 'help' });

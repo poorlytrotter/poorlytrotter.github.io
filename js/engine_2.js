@@ -1404,6 +1404,23 @@
       quickActions: function (state) {
         var acts = [];
         if (roomHasItem(state, 'kitchen', 'mobile')) acts.push({ label: T('rooms.kitchen.quick.takeMobile'), cmd: 'take mobile' });
+        if (roomHasItem(state, 'kitchen', 'beans')) acts.push({ label: T('rooms.kitchen.quick.takeBeans'), cmd: 'take beans' });
+        if (hasItem(state, 'beans')) {
+          if (hasItem(state, 'tin_opener')) {
+            acts.push({ label: T('rooms.kitchen.quick.openBeansOpener'), cmd: 'open beans with tin opener' });
+          } else if (!state.flags.beansRingPullBroken) {
+            acts.push({ label: T('rooms.kitchen.quick.openBeans'), cmd: 'open beans' });
+          }
+        }
+        if (hasItem(state, 'opened_beans')) acts.push({ label: T('rooms.kitchen.quick.cookBeans'), cmd: 'cook beans in microwave' });
+        if (hasItem(state, 'bread')) acts.push({ label: T('rooms.kitchen.quick.toastBread'), cmd: 'toast bread' });
+        if (state.flags.toastInToaster) acts.push({ label: T('rooms.kitchen.quick.takeToast'), cmd: 'take toast' });
+        if (hasItem(state, 'cooked_beans') && hasItem(state, 'toast') && !state.flags.beansMade) {
+          acts.push({ label: T('rooms.kitchen.quick.makeBeansOnToast'), cmd: 'combine cooked beans and toast' });
+        }
+        if (roomHasItem(state, 'kitchen', 'beans_on_toast')) {
+          acts.push({ label: T('rooms.kitchen.quick.takeBeansOnToast'), cmd: 'take beans on toast' });
+        }
         if (roomHasItem(state, 'kitchen', 'paracetamol')) acts.push({ label: T('rooms.kitchen.quick.takeParacetamol'), cmd: 'take paracetamol' });
         if (!state.flags.kitchenTapUsed) acts.push({ label: T('rooms.kitchen.quick.drinkWater'), cmd: 'drink water' });
         if (!state.flags.cupboardOpened) {
@@ -1411,6 +1428,9 @@
         } else {
           if (!state.flags.openCrispsTaken) {
             acts.push({ label: T('rooms.kitchen.quick.grabCrisps'), cmd: 'grab ready salted crisps' });
+          }
+          if (!state.flags.sealedCrispsOpened) {
+            acts.push({ label: T('rooms.kitchen.quick.openMultipack'), cmd: 'open smoky bacon multipack' });
           }
           acts.push({ label: T('rooms.kitchen.quick.closeCupboard'), cmd: 'close crisp cupboard' });
         }

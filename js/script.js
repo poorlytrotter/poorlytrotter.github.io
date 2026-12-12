@@ -610,7 +610,16 @@ window.POORLY_TROTTER_SCRIPT = {
         "drinkWater": "Drink Tap Water",
         "openCupboard": "Open Crisp Cupboard",
         "grabCrisps": "Grab Ready Salted",
-        "closeCupboard": "Close Crisp Cupboard"
+        "closeCupboard": "Close Crisp Cupboard",
+        "takeBeans": "Take Beans",
+        "openBeans": "Open Beans",
+        "openBeansOpener": "Open Beans with Tin Opener",
+        "cookBeans": "Cook Beans",
+        "toastBread": "Toast Bread",
+        "takeToast": "Take Toast",
+        "makeBeansOnToast": "Make Beans on Toast",
+        "takeBeansOnToast": "Take Beans on Toast",
+        "openMultipack": "Open Smoky Bacon Multipack"
       }
     },
     "living_room": {
