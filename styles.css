@@ -2320,3 +2320,8 @@ body.is-hp-heal #hp-display {
   0% { background: #FFFFFF; color: #000000; }
   50% { background: transparent; color: #FFFFFF; }
 }
+
+/* Green highlight for obtained items in transcript & NPC dialog */
+.item-obtained {
+  color: #77EE55;
+}

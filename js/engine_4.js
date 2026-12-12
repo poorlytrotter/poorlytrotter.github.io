@@ -2453,6 +2453,49 @@
       window.HANGOVER_IS_TYPING = false;
     }
 
+    var ITEM_OBTAINED_RE = /\[(?:Taken|Got):[^\]]+\]|^Taken: [^\n.]+(?:\.)?/gm;
+
+    function getItemHighlightRanges(fullText) {
+      var ranges = [];
+      if (!fullText) return ranges;
+      ITEM_OBTAINED_RE.lastIndex = 0;
+      var m;
+      while ((m = ITEM_OBTAINED_RE.exec(fullText)) !== null) {
+        ranges.push([m.index, m.index + m[0].length]);
+      }
+      return ranges;
+    }
+
+    function renderTypedText(el, fullText, shownCount, ranges) {
+      if (!el) return;
+      var len = Math.min(fullText.length, Math.max(0, shownCount));
+      if (!ranges || ranges.length === 0) {
+        el.textContent = fullText.slice(0, len);
+        return;
+      }
+      el.textContent = '';
+      var pos = 0;
+      for (var i = 0; i < ranges.length; i++) {
+        var rStart = ranges[i][0];
+        var rEnd = ranges[i][1];
+        if (rStart >= len) break;
+        if (rStart > pos) {
+          el.appendChild(document.createTextNode(fullText.slice(pos, rStart)));
+        }
+        var sliceEnd = Math.min(len, rEnd);
+        if (sliceEnd > rStart) {
+          var sp = document.createElement('span');
+          sp.className = 'item-obtained';
+          sp.textContent = fullText.slice(rStart, sliceEnd);
+          el.appendChild(sp);
+        }
+        pos = sliceEnd;
+      }
+      if (pos < len) {
+        el.appendChild(document.createTextNode(fullText.slice(pos, len)));
+      }
+    }
+
     function flushTypewriter() {
       if (typeRaf) {
         cancelAnimationFrame(typeRaf);
@@ -2466,7 +2509,7 @@
         var it = items[i];
         if (!it || !it.el || !document.body.contains(it.el)) continue;
         it.el.hidden = false;
-        it.el.textContent = it.fullText;
+        renderTypedText(it.el, it.fullText, it.fullText.length, it.ranges);
         if (typeof it.onDone === 'function') it.onDone();
       }
       scrollOutputToBottom();
@@ -2513,7 +2556,7 @@
         var take = Math.min(rem, budget);
         cur.shown += take;
         budget -= take;
-        cur.el.textContent = cur.fullText.slice(0, cur.shown);
+        renderTypedText(cur.el, cur.fullText, cur.shown, cur.ranges);
         advanced = true;
         if (cur.shown >= cur.fullText.length) {
           typeQueue.shift();
@@ -2552,6 +2595,7 @@
       typeQueue.push({
         el: el,
         fullText: text,
+        ranges: getItemHighlightRanges(text),
         shown: 0,
         onDone: opts && opts.onDone
       });

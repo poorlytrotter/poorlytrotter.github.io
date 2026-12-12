@@ -1377,7 +1377,7 @@ window.POORLY_TROTTER_SCRIPT = {
       "topics": {
         "tony_wba": {
           "label": "Talk West Bromwich Albion",
-          "giftReply": "Tony slips a crisp £5 note from his wallet into your palm. \"I owe you this from pint you got me last weekend at the match.\"",
+          "giftReply": "Tony slips a crisp £5 note from his wallet into your palm. \"I owe you this from pint you got me last weekend at the match.\"\n[Taken: £5 Note]",
           "replies": [
             "\"Boing Boing. Get some beans down you and tidy yourself up.\"",
             "\"Midfield needs steel, son. Same as your hangover right now.\"",
