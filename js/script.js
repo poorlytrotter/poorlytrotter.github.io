@@ -1660,8 +1660,8 @@ window.POORLY_TROTTER_SCRIPT = {
       "missing": "You shiver on the bare mattress. Still missing: {missing}.",
       "caption": "HANGOVER CURED",
       "winText": [
-        "You plug the fan in on setting 3, pull your duvet up, balance the steaming beans on toast beside you, and gulp down ice-cold Powerade.",
-        "Golden sunlight floods the room like Maximus walking home through the wheat fields. Your skull clears completely."
+        "You plug the fan in on setting 3, pull your duvet up, quaff your Powerade and scoff your beans.",
+        "You feel marginally less tosh than you previously did - Well Played!."
       ]
     },
     "beansPuzzle": {
