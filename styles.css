@@ -2325,3 +2325,9 @@ body.is-hp-heal #hp-display {
 .item-obtained {
   color: #77EE55;
 }
+
+/* Red highlight for damage / hurt messages in transcript & NPC dialog */
+.entry-hurt,
+.chat-text.is-hurt {
+  color: #FF5555;
+}

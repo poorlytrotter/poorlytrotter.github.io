@@ -297,7 +297,7 @@
       var msgText = opts.customText
         ? T('commands.insultHit', { customText: opts.customText, dmg: h.damage, hp: state.hp, maxHp: state.maxHp })
         : T('commands.normalHit', { hitText: h.hitText, hp: state.hp, maxHp: state.maxHp });
-      var outs = [{ type: 'text', text: msgText }];
+      var outs = [{ type: 'hurt', text: msgText }];
       if (hazardId === 'tony_crisps') {
         state.flags.cupboardOpened = true;
         state.flags.sealedCrispsOpened = true;
@@ -993,6 +993,7 @@
         var keepUiOpts = prepareDialogPresentation(state, ad.npcId, keepNextDlg);
         outs.push({
           type: 'chat',
+          isHurt: true,
           speakerId: resolveSpeakerHeadId(state, ad.npcId),
           speakerName: ad.npcId === 'ste' ? T('ui.chat.stePhoneSpeaker') : npc.name,
           text: dmg.outputs[0].text,
@@ -1262,6 +1263,7 @@
         outputs: [
           {
             type: 'chat',
+            isHurt: true,
             speakerId: 'ste',
             speakerName: T('ui.chat.stePhoneSpeaker'),
             text: steDmg.outputs[0].text,
@@ -5742,7 +5744,10 @@
             }
             elOutput.insertBefore(existing, elPromptForm);
             clearHeadTimers();
-            if (exMsg) enqueueTypeText(exMsg, entry.text || '', { hideUntilActive: false });
+            if (exMsg) {
+              exMsg.classList.toggle('is-hurt', !!entry.isHurt);
+              enqueueTypeText(exMsg, entry.text || '', { hideUntilActive: false });
+            }
             if (exHead) animateTalkHead(exHead, entry.speakerId, exMsg);
             scrollOutputToBottom();
             return;
@@ -5772,7 +5777,7 @@
         }
 
         var msgDiv = document.createElement('div');
-        msgDiv.className = 'chat-text';
+        msgDiv.className = 'chat-text' + (entry.isHurt ? ' is-hurt' : '');
         body.appendChild(msgDiv);
 
         if (entry.options && entry.options.length > 0) {
@@ -5847,6 +5852,7 @@
       else if (entry.type === 'cmd') div.className += ' entry-cmd';
       else if (entry.type === 'sys') div.className += ' entry-sys';
       else if (entry.type === 'sms') div.className += ' entry-sms';
+      else if (entry.type === 'hurt') div.className += ' entry-hurt';
       else if (entry.type === 'death') div.className += ' entry-death';
       else if (entry.type === 'win') div.className += ' entry-win';
 
