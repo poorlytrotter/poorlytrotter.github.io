@@ -2800,25 +2800,74 @@
       return overlays;
     }
 
+    var ROOM_VARIANT_PRELOADS = {
+      kitchen: [
+        'assets/img/kitchen.png',
+        'assets/img/kitchen_open.png',
+        'assets/img/kitchen_tony.png',
+        'assets/img/overlays/crisps_ready_full.png',
+        'assets/img/overlays/crisps_ready_empty.png',
+        'assets/img/overlays/crisps_sealed_full.png',
+        'assets/img/overlays/crisps_sealed_ripped.png'
+      ],
+      marcs_room: ['assets/img/marcs_room_bald.png'],
+      greenys_room: ['assets/img/greenys_room_noduv.png'],
+      stus_room: ['assets/img/stus_room_nowrench.png'],
+      the_albany: ['assets/img/the_albany_noclippers.png'],
+      broomfield_road: ['assets/img/overlays/dan_wrench_hat.png']
+    };
+
+    var ROOM_HEAD_PRELOADS = {
+      kitchen: ['tony'],
+      marcs_room: ['marc_bald'],
+      broomfield_road: ['dan_wrench']
+    };
+
+    function preloadRoomAssets(curState) {
+      if (!curState || curState.dead || curState.won) return;
+      var loc = curState.location;
+      var variants = ROOM_VARIANT_PRELOADS[loc] || [];
+      for (var i = 0; i < variants.length; i++) {
+        getSceneImageAsset(variants[i]);
+      }
+      var heads = ROOM_HEAD_PRELOADS[loc] || [];
+      for (var h = 0; h < heads.length; h++) {
+        getHeadImage(heads[h]);
+      }
+      var room = HANGOVER.ROOMS && HANGOVER.ROOMS[loc];
+      if (room && room.exits) {
+        var dirs = Object.keys(room.exits);
+        for (var d = 0; d < dirs.length; d++) {
+          var nextRoom = HANGOVER.ROOMS[room.exits[dirs[d]]];
+          if (nextRoom && nextRoom.image) getSceneImageAsset(nextRoom.image);
+        }
+      }
+    }
+
     function renderSceneCanvas() {
       if (!elSceneCanvas || !state.activeImage) return;
       var ctx = elSceneCanvas.getContext('2d');
       if (!ctx) return;
 
-      ctx.imageSmoothingEnabled = false;
-      ctx.fillStyle = '#000000';
-      ctx.fillRect(0, 0, 320, 180);
-
       var baseImg = getSceneImageAsset(state.activeImage, renderSceneCanvas);
-      if (baseImg && baseImg.complete && baseImg.naturalWidth > 0) {
-        ctx.drawImage(baseImg, 0, 0, 320, 180);
+      var ovs = getSceneOverlays(state);
+      var ovImgs = [];
+      for (var i = 0; i < ovs.length; i++) {
+        ovImgs.push(getSceneImageAsset(ovs[i].src, renderSceneCanvas));
       }
 
-      var ovs = getSceneOverlays(state);
-      for (var i = 0; i < ovs.length; i++) {
-        var oImg = getSceneImageAsset(ovs[i].src, renderSceneCanvas);
+      // Keep the previous frame on screen while the new room image downloads (no black flash)
+      if (!baseImg || !baseImg.complete || baseImg.naturalWidth <= 0) {
+        return;
+      }
+
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(baseImg, 0, 0, 320, 180);
+
+      for (var j = 0; j < ovs.length; j++) {
+        var oImg = ovImgs[j];
         if (oImg && oImg.complete && oImg.naturalWidth > 0) {
-          ctx.drawImage(oImg, ovs[i].x, ovs[i].y);
+          ctx.drawImage(oImg, ovs[j].x, ovs[j].y);
         }
       }
 
@@ -2828,6 +2877,7 @@
         baseImage: state.activeImage,
         overlays: ovs.map(function (o) { return o.src; })
       };
+      preloadRoomAssets(state);
     }
 
     function getHeadImage(speakerId) {
