@@ -426,7 +426,7 @@ window.POORLY_TROTTER_SCRIPT = {
     "dialog_wez_lecture": {
       "title": "STERN JOHN FURY",
       "epitaph": "R.I.P. BIG FAT PIG - LECTURED TO DEATH",
-      "hitText": "Wez gives you a twenty minute lecture on Stern John's 2004/05 off-ball runs. You nose starts bleeding (-15 HP).",
+      "hitText": "Wez gives you a twenty minute lecture on Stern John's 2004/05 off-ball runs. Your nose starts bleeding (-15 HP).",
       "fatalText": "Wez pins you in the armchair reciting in detail every match Stern John played for Cov. Your brain decides it can't go on and turns itself off."
     },
     "dialog_tony_clip": {
@@ -1266,7 +1266,7 @@ window.POORLY_TROTTER_SCRIPT = {
           "stories": [
             "\"I don't know mate. I think I just love camping mate.\"",
             "\"Last night was a bit mental for me mate. I decided to come and hide in here.\"",
-            "\"Reminds me of Great Yamrouth. Is that weed?!?!\""
+            "\"Reminds me of Great Yarmouth. Is that weed?!?!\""
           ]
         },
         "leave": {
